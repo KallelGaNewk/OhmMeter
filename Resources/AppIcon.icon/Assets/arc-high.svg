@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- High-impedance (150-1k ohm, 3.0V) gauge arc: right side sweeping down to 335 deg -->
+  <path d="M 738.8 264.6 A 346 346 0 0 1 825.6 672.2"
+        fill="none"
+        stroke="#FF9F0A"
+        stroke-width="30"
+        stroke-linecap="round"/>
+</svg>

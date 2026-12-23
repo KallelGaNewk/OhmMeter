@@ -1,0 +1,107 @@
+{
+  "fill" : {
+    "automatic-gradient" : "extended-srgb:0.11765,0.16863,0.28235,1.00000"
+  },
+  "fill-specializations" : [
+    {
+      "appearance" : "dark",
+      "value" : {
+        "automatic-gradient" : "extended-srgb:0.07059,0.08627,0.13333,1.00000"
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "extended-srgb:0.94118,0.96078,1.00000,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "omega.svg",
+          "name" : "Omega"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.35
+      }
+    },
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "extended-srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "arc-dot.svg",
+          "name" : "Threshold Dot"
+        },
+        {
+          "glass" : true,
+          "image-name" : "arc-high.svg",
+          "name" : "High Impedance Arc"
+        },
+        {
+          "glass" : true,
+          "image-name" : "arc-low.svg",
+          "name" : "Low Impedance Arc"
+        }
+      ],
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.45
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.25
+      }
+    },
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "extended-srgb:0.20000,0.23529,0.31373,0.45000"
+              }
+            }
+          ],
+          "image-name" : "dial-ring.svg",
+          "name" : "Dial Ring"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.25
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.4
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

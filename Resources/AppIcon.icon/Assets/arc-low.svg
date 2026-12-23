@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Low-impedance (<150 ohm, 1.25V) gauge arc: 205 deg to 310 deg around (512, 526), radius 346 -->
+  <path d="M 198.4 672.2 A 346 346 0 0 1 651.2 209.2"
+        fill="none"
+        stroke="#0A84FF"
+        stroke-width="30"
+        stroke-linecap="round"/>
+</svg>

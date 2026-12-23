@@ -1,6 +1,12 @@
-# OhmMeter
+<p align="center">
+  <img src="Resources/AppIcon.png" alt="OhmMeter App Icon" width="128" height="128" />
+</p>
 
-A lightweight, native macOS menu bar app and CLI tool that reads your Apple Silicon Mac's built-in 3.5 mm **DC Impedance Detection (DCID)** hardware to display the exact measured impedance (in **Ω**) of your plugged-in headphones and the active adaptive output stage (**1.25 Vrms**, **3.0 Vrms**, or **1.0 Vrms**)—with no `sudo` required.
+<h1 align="center">OhmMeter</h1>
+
+<p align="center">
+  A lightweight, native macOS menu bar app and CLI tool that reads your Apple Silicon Mac's built-in 3.5 mm <strong>DC Impedance Detection (DCID)</strong> hardware to display the exact measured impedance (in <strong>Ω</strong>) of your plugged-in headphones and the active adaptive output stage (<strong>1.25 Vrms</strong>, <strong>3.0 Vrms</strong>, or <strong>1.0 Vrms</strong>)—with no <code>sudo</code> required.
+</p>
 
 ## Features
 
@@ -10,7 +16,7 @@ A lightweight, native macOS menu bar app and CLI tool that reads your Apple Sili
 - **Quick DAC Sample-Rate Switcher:** Switch the built-in headphone DAC between `44.1`, `48`, `88.2`, and `96 kHz` directly from the popover or CLI, with live streaming state, bit depth, and hardware latency (`ms` / frames).
 - **Jack & Pinout Detection:** Displays TRS vs. TRRS, CTIA vs. OMTP reversed-mic pinout, and 1-button / 3-button inline remote detection.
 - **Saved Headphone Profiles & Plug-in History:** Label headphones by their measured Ω (e.g., *Sony MDR-7506*, *DT 770 Pro*) for automatic recognition across plug-ins and quick A/B comparison.
-- **Native macOS UI:** Pure Swift/SwiftUI with zero third-party dependencies, built against the native macOS SDK for Liquid Glass menu bar styling.
+- **Native macOS UI & Liquid Glass Icon:** Pure Swift/SwiftUI with zero third-party dependencies, built against the native macOS SDK for Liquid Glass menu bar styling, with a layered vector Icon Composer bundle (`Resources/AppIcon.icon` compiled into `Assets.car` via `actool`) that adapts to Default, Dark, Clear, and Tinted icon styles.
 
 ## How It Works
 

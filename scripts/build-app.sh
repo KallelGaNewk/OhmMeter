@@ -35,6 +35,8 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
     <string>OhmMeter</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.local.OhmMeter</string>
     <key>CFBundleInfoDictionaryVersion</key>
@@ -57,90 +59,30 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
 </plist>
 EOF
 
-# Generate a clean native AppIcon.icns using Swift + AppKit
-ICONSET_DIR="$BUILD_DIR/AppIcon.iconset"
-rm -rf "$ICONSET_DIR"
-mkdir -p "$ICONSET_DIR"
+# Compile native macOS Liquid Glass icon (Assets.car + fallback AppIcon.icns) via actool
+ICON_DOC="$ROOT_DIR/Resources/AppIcon.icon"
+PARTIAL_PLIST="$BUILD_DIR/icon-info.plist"
+xcrun actool "$ICON_DOC" \
+    --compile "$RESOURCES_DIR" \
+    --output-format human-readable-text \
+    --platform macosx \
+    --minimum-deployment-target 15.0 \
+    --target-device mac \
+    --app-icon AppIcon \
+    --include-all-app-icons \
+    --output-partial-info-plist "$PARTIAL_PLIST" >/dev/null
+rm -f "$PARTIAL_PLIST"
 
-swift - "$ICONSET_DIR" << 'SWIFT'
-import AppKit
-
-let outDir = CommandLine.arguments[1]
-let sizes: [(Int, String)] = [
-    (16, "icon_16x16.png"),
-    (32, "icon_16x16@2x.png"),
-    (32, "icon_32x32.png"),
-    (64, "icon_32x32@2x.png"),
-    (128, "icon_128x128.png"),
-    (256, "icon_128x128@2x.png"),
-    (256, "icon_256x256.png"),
-    (512, "icon_256x256@2x.png"),
-    (512, "icon_512x512.png"),
-    (1024, "icon_512x512@2x.png")
-]
-
-for (px, filename) in sizes {
-    let size = CGSize(width: px, height: px)
-    let rep = NSBitmapImageRep(
-        bitmapDataPlanes: nil,
-        pixelsWide: px,
-        pixelsHigh: px,
-        bitsPerSample: 8,
-        samplesPerPixel: 4,
-        hasAlpha: true,
-        isPlanar: false,
-        colorSpaceName: .deviceRGB,
-        bytesPerRow: 0,
-        bitsPerPixel: 0
-    )!
-    rep.size = size
-
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-
-    let rect = CGRect(origin: .zero, size: size)
-    let inset = CGFloat(px) * 0.08
-    let rounded = rect.insetBy(dx: inset, dy: inset)
-    let radius = CGFloat(px) * 0.22
-    let path = NSBezierPath(roundedRect: rounded, xRadius: radius, yRadius: radius)
-
-    // Deep slate-blue to vibrant indigo gradient
-    let grad = NSGradient(colors: [
-        NSColor(calibratedRed: 0.10, green: 0.28, blue: 0.62, alpha: 1.0),
-        NSColor(calibratedRed: 0.08, green: 0.14, blue: 0.28, alpha: 1.0)
-    ])!
-    grad.draw(in: path, angle: -90)
-
-    // Subtle rim highlight
-    NSColor.white.withAlphaComponent(0.18).setStroke()
-    path.lineWidth = max(1, CGFloat(px) * 0.015)
-    path.stroke()
-
-    // Crisp Ω glyph centered
-    let font = NSFont.systemFont(ofSize: CGFloat(px) * 0.56, weight: .semibold)
-    let attrs: [NSAttributedString.Key: Any] = [
-        .font: font,
-        .foregroundColor: NSColor.white
-    ]
-    let str = NSAttributedString(string: "Ω", attributes: attrs)
-    let strSize = str.size()
-    let strOrigin = CGPoint(
-        x: (CGFloat(px) - strSize.width) / 2.0,
-        y: (CGFloat(px) - strSize.height) / 2.0 + CGFloat(px) * 0.02
-    )
-    str.draw(at: strOrigin)
-
-    NSGraphicsContext.restoreGraphicsState()
-
-    if let png = rep.representation(using: .png, properties: [:]) {
-        let url = URL(fileURLWithPath: outDir).appendingPathComponent(filename)
-        try! png.write(to: url)
-    }
-}
-SWIFT
-
-iconutil -c icns "$ICONSET_DIR" -o "$RESOURCES_DIR/AppIcon.icns"
-rm -rf "$ICONSET_DIR"
+# Export a 512px PNG preview for README / docs when Icon Composer's ictool is installed
+ICTOOL="/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool"
+if [[ -x "$ICTOOL" ]]; then
+    "$ICTOOL" "$ICON_DOC" \
+        --export-image \
+        --output-file "$ROOT_DIR/Resources/AppIcon.png" \
+        --platform macOS \
+        --rendition Default \
+        --width 512 --height 512 --scale 1 >/dev/null
+fi
 
 # Ad-hoc codesign so macOS runs it smoothly
 codesign --force --deep --sign - "$APP_BUNDLE"

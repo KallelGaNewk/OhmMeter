@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Clean, bold, Apple-SF-proportioned Omega (Ω) symbol centered at (512, 526) -->
+  <path d="M 334 656
+           L 432 656
+           C 386 618 360 564 360 502
+           C 360 412 426 346 512 346
+           C 598 346 664 412 664 502
+           C 664 564 638 618 592 656
+           L 690 656"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="64"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
